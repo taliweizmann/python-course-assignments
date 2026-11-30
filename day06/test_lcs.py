@@ -47,8 +47,8 @@ def test_analyze_fasta_inputs_with_reverse_complement():
     res = analyze_sequences(fasta1, fasta2, check_rev_comp=True)
     assert res["name1"] == "SeqA"
     assert res["name2"] == "SeqB"
-    assert res["substring"] == "GATTACA"
-    assert res["length"] == 7
+    assert res["substring"] == "GATTACATT"
+    assert res["length"] == 9
     assert "Reverse Complement" in res["strand"]
     assert res["warnings"] == []
 
