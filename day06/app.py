@@ -1,3 +1,7 @@
+import os
+import threading
+import webbrowser
+
 from flask import Flask, Response, render_template, request
 from lcs_finder import analyze_sequences
 
@@ -82,6 +86,8 @@ def index():
         error=error,
     )
 
-
 if __name__ == "__main__":
+    # Open the default browser automatically when running locally (ignored by Gunicorn on Render)
+    if os.environ.get("WERKZEUG_RUN_MAIN") != "true":
+        threading.Timer(1.0, lambda: webbrowser.open("http://127.0.0.1:5000")).start()
     app.run(debug=True, host="127.0.0.1", port=5000)
